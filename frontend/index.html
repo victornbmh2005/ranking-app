@@ -1,0 +1,191 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Ranking</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body>
+  <div class="layout">
+    <aside class="sidebar">
+      <div class="brand">
+        <div class="logo">R</div>
+        <div>
+          <div class="brand-title">Ranking</div>
+          <div class="brand-sub">seu sistema de torneios</div>
+        </div>
+      </div>
+
+      <nav class="nav">
+        <button class="nav-item active" data-view="home">
+          <span>🏠</span> <span>Início</span>
+        </button>
+        <button class="nav-item" data-view="candidates">
+          <span>🧩</span> <span>Candidatos</span>
+        </button>
+        <button class="nav-item" data-view="tournaments">
+          <span>🏆</span> <span>Campeonatos</span>
+        </button>
+      </nav>
+
+      <div class="sidebar-footer">
+        <div class="pill" id="apiStatus">API: checando…</div>
+        <div class="hint">Front separado • VS Code</div>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <h1 id="pageTitle">Início</h1>
+        <div class="top-actions">
+          <button id="btnRefresh" class="btn ghost" type="button">Atualizar</button>
+        </div>
+      </header>
+
+      <!-- HOME -->
+      <section class="view" id="view-home">
+        <div class="card">
+          <h2>Bem-vindo 👋</h2>
+          <p>
+            Aqui você vai criar seus <b>candidatos</b> e depois montar
+            <b>campeonatos</b> em formato de chave (mata-mata).
+          </p>
+          <div class="grid2">
+            <div class="mini">
+              <div class="mini-title">1) Candidatos</div>
+              <div class="mini-text">Cadastre imagens ou vídeos do YouTube.</div>
+              <button class="btn" data-jump="candidates" type="button">Ir para Candidatos</button>
+            </div>
+            <div class="mini">
+              <div class="mini-title">2) Campeonatos</div>
+              <div class="mini-text">Selecione participantes e avance na chave.</div>
+              <button class="btn" data-jump="tournaments" type="button">Ir para Campeonatos</button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CANDIDATES -->
+      <section class="view hidden" id="view-candidates">
+        <div class="card">
+          <div class="row">
+            <h2>CRUD de Candidatos</h2>
+            <span class="muted">IMAGE / YOUTUBE</span>
+          </div>
+
+          <form id="createForm" class="form">
+            <label>
+              Tipo
+              <select id="type" required>
+                <option value="IMAGE">IMAGE</option>
+                <option value="YOUTUBE">YOUTUBE</option>
+              </select>
+            </label>
+
+            <label>
+              Nome
+              <input id="name" type="text" required />
+            </label>
+
+            <div id="imageRow" class="drop-wrap">
+              <div id="dropzone" class="dropzone" tabindex="0">
+                <div class="drop-title">Arraste a imagem</div>
+                <input id="fileInput" type="file" accept="image/*" class="hidden" />
+              </div>
+
+              <div class="drop-preview">
+                <img id="previewImg" class="preview hidden" />
+                <div id="uploadInfo" class="muted small"></div>
+              </div>
+
+              <!-- Se você quiser URL manual, deixa visível -->
+              <label>
+                URL da imagem (opcional)
+                <input id="image_url" type="url" placeholder="https://..." />
+              </label>
+            </div>
+
+            <label id="youtubeRow" class="hidden">
+              URL do YouTube
+              <input id="youtube_url" type="url" placeholder="https://www.youtube.com/watch?v=..." />
+            </label>
+
+            <button class="btn" type="submit">Criar</button>
+            <span id="msg" class="msg"></span>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Lista de candidatos</h2>
+          <div id="list" class="grid"></div>
+        </div>
+      </section>
+
+      <!-- TOURNAMENTS -->
+      <section class="view hidden" id="view-tournaments">
+        <div class="card">
+          <h2>Criar campeonato</h2>
+
+          <form id="tCreateForm" class="form">
+            <label>
+              Nome
+              <input id="t_name" required />
+            </label>
+
+            <label>
+              Tipo
+              <select id="t_type">
+                <option value="IMAGE">IMAGE</option>
+                <option value="YOUTUBE">YOUTUBE</option>
+              </select>
+            </label>
+
+            <label>
+              Formato
+              <select id="t_format">
+                <option value="KNOCKOUT">Mata-mata</option>
+              </select>
+            </label>
+
+            <button class="btn" type="submit">Criar</button>
+            <span id="t_msg" class="msg"></span>
+          </form>
+        </div>
+
+        <div class="card">
+          <h2>Meus campeonatos</h2>
+          <button id="btnReloadT" class="btn ghost" type="button">Recarregar</button>
+          <div id="t_list" class="grid"></div>
+        </div>
+
+        <!-- PAINEL -->
+        <div class="card hidden" id="t_panel">
+          <div class="row">
+            <h2 id="t_panel_title">Campeonato</h2>
+            <button id="btnClosePanel" class="btn ghost" type="button">Fechar</button>
+          </div>
+
+          <div class="grid2">
+            <div>
+              <h3>Participantes</h3>
+              <input id="p_search" placeholder="buscar..." />
+              <button id="btnSaveParticipants" class="btn" type="button">Salvar</button>
+              <div id="p_box" class="stack"></div>
+            </div>
+
+            <div>
+              <h3>Chave (mata-mata)</h3>
+              <button id="btnGenerateMatches" class="btn" type="button">Gerar chave</button>
+              <div id="bracket" class="bracket"></div>
+              <div class="muted small">Clique em um nome para avançar</div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+  </div>
+
+  <script type="module" src="./js/main.js"></script>
+</body>
+</html>

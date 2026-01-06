@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="pt-br">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>Campeonato</title>
+  <link rel="stylesheet" href="./css/style.css" />
+</head>
+<body class="tournament-page">
+  <header class="t-topbar">
+    <button id="btnBack" class="btn ghost" type="button">← Voltar</button>
+
+    <div class="t-titlebox">
+      <h1 id="tTitle" class="t-title">Campeonato</h1>
+      <div id="tSub" class="muted small">Carregando…</div>
+    </div>
+
+    <div class="t-actions">
+      <button id="btnReload" class="btn ghost" type="button">Recarregar</button>
+    </div>
+  </header>
+
+  <main class="t-stage">
+    <div class="t-bracket-wrap">
+      <div id="bracket" class="bracket bracket-center"></div>
+    </div>
+  </main>
+
+  <script type="module" src="./js/tournament-page.js"></script>
+</body>
+</html>
